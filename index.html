@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaDrop - Premium Water Delivery</title>
+    <link rel="icon" type="image/jpeg" href="icon.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div id="app">
+        <!-- Auth View -->
+        <main id="auth-view" class="view active">
+            <div class="glass-panel auth-panel">
+                <div class="brand" style="flex-direction: column; gap: 10px;">
+                    <img src="icon.jpg" alt="Logo" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);">
+                    <h1>AquaDrop</h1>
+                </div>
+                <p class="subtitle">Premium Water Can Delivery</p>
+
+                <div class="role-selector">
+                    <button class="role-btn active" data-role="customer">Customer</button>
+                    <button class="role-btn" data-role="owner">Owner</button>
+                </div>
+
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn primary-btn" id="auth-submit">Login</button>
+                    <p class="auth-switch">Don't have an account? <span id="switch-auth-mode">Register</span></p>
+                </form>
+            </div>
+        </main>
+
+        <!-- Customer View -->
+        <main id="customer-view" class="view">
+            <header class="app-header glass-panel">
+                <div class="brand">
+                    <img src="icon.jpg" alt="Logo" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+                    <h2>AquaDrop</h2>
+                </div>
+                <button class="nav-btn logout-btn"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </header>
+
+            <div class="app-content">
+                <section id="shop-section" class="tab-content active">
+                    <div class="shop-grid">
+                        <div class="products-container">
+                            <h3>Available Products</h3>
+                            <div class="product-grid" id="product-list">
+                                <!-- Products to be injected by JS -->
+                            </div>
+                        </div>
+                        <div class="cart-container glass-panel">
+                            <h3>Your Cart <i class="fa-solid fa-cart-shopping"></i></h3>
+                            <div class="cart-items" id="cart-items">
+                                <!-- Cart items to be injected by JS -->
+                            </div>
+                            <div class="cart-summary">
+                                <div class="checkout-form">
+                                    <div class="input-group" style="margin-bottom: 10px;">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <input type="text" id="delivery-address" placeholder="Delivery Address" required>
+                                    </div>
+                                    <div class="payment-methods">
+                                        <label class="payment-option">
+                                            <input type="radio" name="payment_method" value="cod" checked>
+                                            <i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery
+                                        </label>
+                                        <label class="payment-option">
+                                            <input type="radio" name="payment_method" value="qr">
+                                            <i class="fa-solid fa-qrcode"></i> QR Payment
+                                        </label>
+                                    </div>
+                                    <div id="qr-code-display" style="display: none; text-align: center; margin-bottom: 15px;">
+                                        <img id="upi-qr-image" src="qr.jpeg" alt="QR Code" style="border-radius: 10px; border: 2px solid var(--primary); padding: 5px; background: white; max-width: 250px;">
+                                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; margin-bottom: 10px;">Scan to pay <span id="qr-amount"></span></p>
+                                        <a href="#" id="click-to-pay-btn" class="btn primary-btn" style="display: inline-block; text-decoration: none; padding: 10px 20px; font-size: 1rem;">
+                                            <i class="fa-solid fa-mobile-screen"></i> Click to Pay
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="total-row">
+                                    <span>Total</span>
+                                    <span id="cart-total">₹0</span>
+                                </div>
+                                <button id="checkout-btn" class="btn primary-btn" disabled>Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="history-section" class="tab-content">
+                    <div class="glass-panel w-full">
+                        <h3>Order History</h3>
+                        <div class="orders-list" id="customer-orders">
+                            <!-- Orders injected by JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <nav class="bottom-nav glass-panel">
+                <button class="nav-btn active" data-target="shop">
+                    <i class="fa-solid fa-store" style="font-size: 1.4rem; pointer-events: none;"></i>
+                    <span style="font-size: 0.75rem; pointer-events: none;">Shop</span>
+                </button>
+                <button class="nav-btn" data-target="history">
+                    <i class="fa-solid fa-clock-rotate-left" style="font-size: 1.4rem; pointer-events: none;"></i>
+                    <span style="font-size: 0.75rem; pointer-events: none;">History</span>
+                </button>
+            </nav>
+        </main>
+
+        <!-- Owner View -->
+        <main id="owner-view" class="view">
+            <header class="app-header glass-panel">
+                <div class="brand">
+                    <img src="icon.jpg" alt="Logo" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+                    <h2>AquaDrop <span class="badge" style="font-size:0.6rem; vertical-align:middle; background:var(--primary); color:#000; padding:2px 6px; border-radius:10px;">Admin</span></h2>
+                </div>
+                <button class="nav-btn logout-btn"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </header>
+
+            <div class="app-content" style="padding-bottom: 20px;">
+                <div class="glass-panel w-full dashboard-panel">
+                    <h3>Incoming Orders</h3>
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <span class="stat-label">Pending</span>
+                            <span class="stat-value text-warning" id="stat-pending">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Delivered</span>
+                            <span class="stat-value text-success" id="stat-delivered">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="orders-list admin-orders" id="owner-orders">
+                        <!-- Owner orders injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <span id="toast-message">Message</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
